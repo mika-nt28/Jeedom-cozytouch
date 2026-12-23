@@ -1,0 +1,14 @@
+{
+  "id": "cozytouch",
+  "name": "Cozytouch",
+  "description": "Pilotage des chauffe-eau et équipements Sauter, Atlantic et Thermor via l'API Cozytouch",
+  "licence": "AGPL",
+"author" : "Halbout Michael",
+  "require": "4.3",
+  "category": "energy",
+  "hasDependency": false,
+  "hasOwnDaemon": false,
+  "cron15": true,
+  "changelog": "https://github.io",
+  "documentation": "https://github.io"
+}

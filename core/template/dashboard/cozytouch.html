@@ -1,0 +1,78 @@
+<div class="eqLogic eqLogic-widget allowResize allowReorderCmd #custom_layout# #eqLogic_class# #class#" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" style="width: #width#;height: #height#;#style#">
+    <center class="widget-name">
+        <span class="warning" title="#alert_name#">
+            <i class='#alert_icon#'></i>
+        </span>
+        <span class="cmd refresh pull-right cursor" data-cmd_id="#refresh_id#">
+            <i class="fas fa-sync"></i>
+        </span>
+        <span class="reportModeVisible">#name_display# <span class="object_name">#object_name#</span></span>
+        <a href="#eqLink#" class="reportModeHidden">#name_display# <span class="object_name">#object_name#</span></a>
+    </center>
+
+    <div class="cozy-tank-container" style="padding: 8px 12px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: calc(100% - 28px);">
+        
+        <!-- Corps central : Ballon visuel + Sondes -->
+        <div style="display: flex; align-items: center; justify-content: space-around; width: 100%; margin: 4px 0;">
+            
+            <!-- Représentation graphique du ballon 200L -->
+            <div style="position: relative; width: 68px; height: 115px; border-radius: 28px; border: 3px solid #7f8c8d; background: #2c3e50; overflow: hidden; box-shadow: inset 0 0 10px rgba(0,0,0,0.5);">
+                <!-- Niveau d'eau chaude dynamique -->
+                <div class="cozy-water-level-#uid#" style="position: absolute; bottom: 0; left: 0; width: 100%; height: #water_percent#%; background: linear-gradient(180deg, #e74c3c 0%, #f39c12 50%, #3498db 100%); transition: height 0.6s ease;"></div>
+                <!-- Valeur centrale -->
+                <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); font-weight: bold;">
+                    <span style="font-size: 15px;">#temp_haute#°</span>
+                    <span style="font-size: 9px; opacity: 0.85;">HAUT</span>
+                </div>
+            </div>
+
+            <!-- Détails des sondes et consignes -->
+            <div style="display: flex; flex-direction: column; gap: 5px; font-size: 12px; text-align: left;">
+                <div title="Température Milieu">
+                    <i class="fas fa-thermometer-half" style="color: #f39c12; width: 16px;"></i>
+                    <span>Milieu : <strong>#temp_milieu# °C</strong></span>
+                </div>
+                <div title="Température Basse">
+                    <i class="fas fa-thermometer-quarter" style="color: #3498db; width: 16px;"></i>
+                    <span>Basse : <strong>#temp_basse# °C</strong></span>
+                </div>
+                <div title="Consignes Éco / Confort">
+                    <i class="fas fa-sliders-h" style="color: #2ecc71; width: 16px;"></i>
+                    <span>Cible : <strong>#consigne_eco#° / #consigne_confort#°</strong></span>
+                </div>
+                <div title="Consommation électrique cumulée">
+                    <i class="fas fa-bolt" style="color: #f1c40f; width: 16px;"></i>
+                    <span>Conso : <strong>#conso_kwh# kWh</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barre inférieure : Mode, Signal Wi-Fi et Bouton Boost -->
+        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding-top: 6px; border-top: 1px solid rgba(128,128,128,0.2);">
+            <span class="label label-info" style="font-size: 11px;">
+                <i class="fas fa-cog"></i> #mode_label#
+            </span>
+
+            <button class="btn btn-xs #boost_btn_class# cozy-boost-btn-#uid#" style="font-weight: bold; padding: 3px 10px;">
+                <i class="fas fa-fire"></i> #boost_label#
+            </button>
+
+            <span style="font-size: 11px; opacity: 0.75;" title="Signal Wi-Fi (#rssi# dBm)">
+                <i class="fas fa-wifi"></i> #rssi# dBm
+            </span>
+        </div>
+    </div>
+
+    <script>
+        $('.eqLogic[data-eqLogic_uid=#uid#] .refresh').on('click', function () {
+            jeedom.cmd.execute({id: '#refresh_id#'});
+        });
+
+        $('.cozy-boost-btn-#uid#').off('click').on('click', function () {
+            var targetCmdId = ('#boost_state#' == '1') ? '#boost_off_id#' : '#boost_on_id#';
+            if (targetCmdId != '') {
+                jeedom.cmd.execute({id: targetCmdId});
+            }
+        });
+    </script>
+</div>
