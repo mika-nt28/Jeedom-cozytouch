@@ -1,78 +1,231 @@
 <div class="eqLogic eqLogic-widget allowResize allowReorderCmd #custom_layout# #eqLogic_class# #class#" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" style="width: #width#;height: #height#;#style#">
-    <center class="widget-name">
-        <span class="warning" title="#alert_name#">
-            <i class='#alert_icon#'></i>
-        </span>
-        <span class="cmd refresh pull-right cursor" data-cmd_id="#refresh_id#">
-            <i class="fas fa-sync"></i>
-        </span>
-        <span class="reportModeVisible">#name_display# <span class="object_name">#object_name#</span></span>
-        <a href="#eqLink#" class="reportModeHidden">#name_display# <span class="object_name">#object_name#</span></a>
-    </center>
+  <center class="widget-name">
+    <span class="warning" title="#alert_name#">
+      <i class='#alert_icon#'></i>
+    </span>
+    <span class="cmd refresh pull-right cursor" data-cmd_id="#refresh_id#" title="Rafraîchir">
+      <i class="fas fa-sync"></i>
+    </span>
+    <span class="reportModeVisible">#name_display# <span class="object_name">#object_name#</span></span>
+    <a href="#eqLink#" class="reportModeHidden">#name_display# <span class="object_name">#object_name#</span></a>
+  </center>
 
-    <div class="cozy-tank-container" style="padding: 8px 12px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: calc(100% - 28px);">
-        
-        <!-- Corps central : Ballon visuel + Sondes -->
-        <div style="display: flex; align-items: center; justify-content: space-around; width: 100%; margin: 4px 0;">
-            
-            <!-- Représentation graphique du ballon 200L -->
-            <div style="position: relative; width: 68px; height: 115px; border-radius: 28px; border: 3px solid #7f8c8d; background: #2c3e50; overflow: hidden; box-shadow: inset 0 0 10px rgba(0,0,0,0.5);">
-                <!-- Niveau d'eau chaude dynamique -->
-                <div class="cozy-water-level-#uid#" style="position: absolute; bottom: 0; left: 0; width: 100%; height: #water_percent#%; background: linear-gradient(180deg, #e74c3c 0%, #f39c12 50%, #3498db 100%); transition: height 0.6s ease;"></div>
-                <!-- Valeur centrale -->
-                <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); font-weight: bold;">
-                    <span style="font-size: 15px;">#temp_haute#°</span>
-                    <span style="font-size: 9px; opacity: 0.85;">HAUT</span>
-                </div>
-            </div>
-
-            <!-- Détails des sondes et consignes -->
-            <div style="display: flex; flex-direction: column; gap: 5px; font-size: 12px; text-align: left;">
-                <div title="Température Milieu">
-                    <i class="fas fa-thermometer-half" style="color: #f39c12; width: 16px;"></i>
-                    <span>Milieu : <strong>#temp_milieu# °C</strong></span>
-                </div>
-                <div title="Température Basse">
-                    <i class="fas fa-thermometer-quarter" style="color: #3498db; width: 16px;"></i>
-                    <span>Basse : <strong>#temp_basse# °C</strong></span>
-                </div>
-                <div title="Consignes Éco / Confort">
-                    <i class="fas fa-sliders-h" style="color: #2ecc71; width: 16px;"></i>
-                    <span>Cible : <strong>#consigne_eco#° / #consigne_confort#°</strong></span>
-                </div>
-                <div title="Consommation électrique cumulée">
-                    <i class="fas fa-bolt" style="color: #f1c40f; width: 16px;"></i>
-                    <span>Conso : <strong>#conso_kwh# kWh</strong></span>
-                </div>
-            </div>
+  <div class="cozytouch-container">
+    <!-- Colonne Gauche : Cuve visuelle et 3 sondes -->
+    <div class="cozy-tank-wrapper">
+      <div class="cozy-tank">
+        <div class="cozy-water" style="height: #water_percent#%;"></div>
+        <div class="cozy-probes">
+          <div class="cozy-probe top">
+            <span class="probe-label">Haut</span>
+            <span class="probe-val">#temp_haute#°C</span>
+          </div>
+          <div class="cozy-probe mid">
+            <span class="probe-label">Milieu</span>
+            <span class="probe-val">#temp_milieu#°C</span>
+          </div>
+          <div class="cozy-probe bot">
+            <span class="probe-label">Bas</span>
+            <span class="probe-val">#temp_basse#°C</span>
+          </div>
         </div>
-
-        <!-- Barre inférieure : Mode, Signal Wi-Fi et Bouton Boost -->
-        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding-top: 6px; border-top: 1px solid rgba(128,128,128,0.2);">
-            <span class="label label-info" style="font-size: 11px;">
-                <i class="fas fa-cog"></i> #mode_label#
-            </span>
-
-            <button class="btn btn-xs #boost_btn_class# cozy-boost-btn-#uid#" style="font-weight: bold; padding: 3px 10px;">
-                <i class="fas fa-fire"></i> #boost_label#
-            </button>
-
-            <span style="font-size: 11px; opacity: 0.75;" title="Signal Wi-Fi (#rssi# dBm)">
-                <i class="fas fa-wifi"></i> #rssi# dBm
-            </span>
-        </div>
+      </div>
     </div>
 
-    <script>
-        $('.eqLogic[data-eqLogic_uid=#uid#] .refresh').on('click', function () {
-            jeedom.cmd.execute({id: '#refresh_id#'});
-        });
+    <!-- Colonne Droite : Infos & Contrôles -->
+    <div class="cozy-details">
+            <div class="cozy-mode-wrapper">
+        <select class="form-control input-sm cozy-mode-select" data-current-mode="#mode#">
+          <option value="3">Mode : Auto / Éco+</option>
+          <option value="2">Mode : Manuel</option>
+          <option value="1">Mode : Absence</option>
+          <option value="0">Mode : Arrêt</option>
+        </select>
+      </div>
 
-        $('.cozy-boost-btn-#uid#').off('click').on('click', function () {
-            var targetCmdId = ('#boost_state#' == '1') ? '#boost_off_id#' : '#boost_on_id#';
-            if (targetCmdId != '') {
-                jeedom.cmd.execute({id: targetCmdId});
-            }
-        });
-    </script>
+
+      <div class="cozy-grid">
+        <div class="cozy-card">
+          <span class="card-title"><i class="fas fa-leaf" style="color:#2ecc71;"></i> Éco</span>
+          <span class="card-value">#consigne_eco# °C</span>
+        </div>
+        <div class="cozy-card">
+          <span class="card-title"><i class="fas fa-fire" style="color:#e67e22;"></i> Confort</span>
+          <span class="card-value">#consigne_confort# °C</span>
+        </div>
+        <div class="cozy-card">
+          <span class="card-title"><i class="fas fa-bolt" style="color:#f1c40f;"></i> Conso</span>
+          <span class="card-value">#conso_kwh# kWh</span>
+        </div>
+        <div class="cozy-card">
+          <span class="card-title"><i class="fas fa-wifi" style="color:#3498db;"></i> Signal</span>
+          <span class="card-value">#rssi# dBm</span>
+        </div>
+      </div>
+
+      <div class="cozy-actions">
+        <button class="btn btn-sm #boost_btn_class# cozy-boost-btn" data-boost-state="#boost_state#">
+          <i class="fas fa-rocket"></i> #boost_label#
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+        .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mode-select {
+      width: 100%;
+      height: 26px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 6px;
+      background-color: rgba(52, 152, 219, 0.18);
+      border: 1px solid rgba(52, 152, 219, 0.45);
+      color: inherit;
+    }
+
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozytouch-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      gap: 12px;
+      height: calc(100% - 28px);
+      box-sizing: border-box;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-tank-wrapper {
+      flex: 0 0 88px;
+      height: 100%;
+      max-height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-tank {
+      position: relative;
+      width: 78px;
+      height: 165px;
+      border-radius: 36px;
+      border: 2px solid rgba(150, 150, 150, 0.4);
+      background: rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-water {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(180deg, #e74c3c 0%, #f39c12 45%, #3498db 100%);
+      transition: height 0.6s ease;
+      opacity: 0.85;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-probes {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 4px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-probe {
+      background: rgba(0, 0, 0, 0.45);
+      border-radius: 6px;
+      padding: 2px 4px;
+      line-height: 1.15;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .probe-label {
+      display: block;
+      font-size: 9px;
+      text-transform: uppercase;
+      opacity: 0.85;
+      color: #fff;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .probe-val {
+      font-size: 11px;
+      font-weight: bold;
+      color: #fff;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      height: 100%;
+      max-height: 175px;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mode-badge {
+      background: rgba(52, 152, 219, 0.18);
+      border: 1px solid rgba(52, 152, 219, 0.4);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-card {
+      background: rgba(128, 128, 128, 0.12);
+      border-radius: 6px;
+      padding: 5px 7px;
+      display: flex;
+      flex-direction: column;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .card-title {
+      font-size: 10px;
+      opacity: 0.8;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .card-value {
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 1px;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-actions {
+      text-align: center;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-boost-btn {
+      width: 100%;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+  </style>
+
+  <script>
+        // Sélection automatique du mode actuel et envoi lors du changement
+    var $modeSelect = $('.eqLogic[data-eqLogic_uid="#uid#"] .cozy-mode-select');
+    var currentMode = $modeSelect.attr('data-current-mode');
+    if (currentMode !== '' && currentMode !== '--' && currentMode !== '4') {
+      $modeSelect.val(currentMode);
+    }
+    $modeSelect.off('change').on('change', function() {
+      var selectedMode = $(this).val();
+      if ('#set_mode_id#' !== '') {
+        jeedom.cmd.execute({ id: '#set_mode_id#', value: { select: selectedMode } });
+      }
+    });
+
+    // Bouton Rafraîchir
+    $('.eqLogic[data-eqLogic_uid="#uid#"] .refresh').off('click').on('click', function() {
+      if ('#refresh_id#' !== '') {
+        jeedom.cmd.execute({ id: '#refresh_id#' });
+      }
+    });
+
+    // Bouton bascule Boost ON / OFF
+    $('.eqLogic[data-eqLogic_uid="#uid#"] .cozy-boost-btn').off('click').on('click', function() {
+      var isBoostActive = ($(this).attr('data-boost-state') == '1');
+      var targetCmdId = isBoostActive ? '#boost_off_id#' : '#boost_on_id#';
+      if (targetCmdId !== '') {
+        jeedom.cmd.execute({ id: targetCmdId });
+      }
+    });
+  </script>
 </div>

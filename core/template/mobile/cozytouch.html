@@ -1,0 +1,204 @@
+<div class="eqLogic eqLogic-widget" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" style="#style#">
+  <center class="widget-name">
+    <span class="warning" title="#alert_name#">
+      <i class='#alert_icon#'></i>
+    </span>
+    <span class="cmd refresh pull-right cursor" data-cmd_id="#refresh_id#" style="padding: 2px 6px;">
+      <i class="fas fa-sync"></i>
+    </span>
+    <span>#name_display# <span class="object_name">#object_name#</span></span>
+  </center>
+
+  <div class="cozy-mob-container">
+    <!-- Cuve compacte à gauche -->
+    <div class="cozy-mob-tank">
+      <div class="cozy-mob-water" style="height: #water_percent#%;"></div>
+      <div class="cozy-mob-probes">
+        <div class="cozy-mob-probe">
+          <small>Haut</small>
+          <strong>#temp_haute#°</strong>
+        </div>
+        <div class="cozy-mob-probe">
+          <small>Milieu</small>
+          <strong>#temp_milieu#°</strong>
+        </div>
+        <div class="cozy-mob-probe">
+          <small>Bas</small>
+          <strong>#temp_basse#°</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Infos et bouton Boost à droite -->
+    <div class="cozy-mob-info">
+            <div class="cozy-mob-mode-wrap">
+        <select class="cozy-mob-mode-select" data-role="none" data-current-mode="#mode#">
+          <option value="3">Auto / Éco+</option>
+          <option value="2">Manuel</option>
+          <option value="1">Absence</option>
+          <option value="0">Arrêt</option>
+        </select>
+      </div>
+
+      <div class="cozy-mob-grid">
+        <div class="cozy-mob-cell">
+          <span class="cell-lbl"><i class="fas fa-leaf" style="color:#2ecc71;"></i> Éco</span>
+          <span class="cell-val">#consigne_eco# °C</span>
+        </div>
+        <div class="cozy-mob-cell">
+          <span class="cell-lbl"><i class="fas fa-fire" style="color:#e67e22;"></i> Confort</span>
+          <span class="cell-val">#consigne_confort# °C</span>
+        </div>
+        <div class="cozy-mob-cell">
+          <span class="cell-lbl"><i class="fas fa-bolt" style="color:#f1c40f;"></i> Conso</span>
+          <span class="cell-val">#conso_kwh# kWh</span>
+        </div>
+        <div class="cozy-mob-cell">
+          <span class="cell-lbl"><i class="fas fa-wifi" style="color:#3498db;"></i> Signal</span>
+          <span class="cell-val">#rssi# dBm</span>
+        </div>
+      </div>
+
+      <a class="ui-btn ui-btn-inline ui-mini ui-corner-all cozy-mob-boost" data-boost-state="#boost_state#" style="width: 100%; margin: 4px 0 0 0; box-sizing: border-box;">
+        <i class="fas fa-rocket"></i> #boost_label#
+      </a>
+    </div>
+  </div>
+
+  <style>
+        .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-mode-select {
+      width: 100%;
+      padding: 5px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      background-color: rgba(52, 152, 219, 0.2);
+      border: 1px solid rgba(52, 152, 219, 0.45);
+      color: inherit;
+    }
+
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-container {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      padding: 8px 10px 10px 10px;
+      box-sizing: border-box;
+      width: 100%;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-tank {
+      position: relative;
+      flex: 0 0 68px;
+      min-height: 150px;
+      border-radius: 30px;
+      border: 2px solid rgba(150, 150, 150, 0.45);
+      background: rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-water {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(180deg, #e74c3c 0%, #f39c12 45%, #3498db 100%);
+      opacity: 0.85;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-probes {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 3px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-probe {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 5px;
+      padding: 2px;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-probe small {
+      display: block;
+      font-size: 8px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-probe strong {
+      font-size: 11px;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-mode {
+      background: rgba(52, 152, 219, 0.2);
+      border: 1px solid rgba(52, 152, 219, 0.45);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-cell {
+      background: rgba(128, 128, 128, 0.14);
+      border-radius: 6px;
+      padding: 4px 6px;
+      display: flex;
+      flex-direction: column;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cell-lbl {
+      font-size: 10px;
+      opacity: 0.8;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cell-val {
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-boost[data-boost-state="1"] {
+      background-color: #d9534f !important;
+      color: #fff !important;
+      text-shadow: none !important;
+      border-color: #d43f3a !important;
+    }
+  </style>
+
+  <script>
+        var $mobModeSelect = $('.eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-mode-select');
+    var currentMobMode = $mobModeSelect.attr('data-current-mode');
+    if (currentMobMode !== '' && currentMobMode !== '--' && currentMobMode !== '4') {
+      $mobModeSelect.val(currentMobMode);
+    }
+    $mobModeSelect.off('change').on('change', function() {
+      var selectedMode = $(this).val();
+      if ('#set_mode_id#' !== '') {
+        jeedom.cmd.execute({ id: '#set_mode_id#', value: { select: selectedMode } });
+      }
+    });
+
+    $('.eqLogic[data-eqLogic_uid="#uid#"] .refresh').off('click').on('click', function() {
+      if ('#refresh_id#' !== '') {
+        jeedom.cmd.execute({ id: '#refresh_id#' });
+      }
+    });
+
+    $('.eqLogic[data-eqLogic_uid="#uid#"] .cozy-mob-boost').off('click').on('click', function() {
+      var isBoostActive = ($(this).attr('data-boost-state') == '1');
+      var targetCmdId = isBoostActive ? '#boost_off_id#' : '#boost_on_id#';
+      if (targetCmdId !== '') {
+        jeedom.cmd.execute({ id: targetCmdId });
+      }
+    });
+  </script>
+</div>
